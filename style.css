@@ -1,0 +1,235 @@
+/* CSS Reset 및 현대적인 변수 정의 */
+:root {
+  --bg-color: #f3faf4; /* 초등학생이 좋아하는 파스텔 연두색 배경 */
+  --text-primary: #2b3d2e; /* 친근하고 차분한 진한 녹갈색 */
+  --text-secondary: #5e6d61; /* 설명용 소프트 카키 그레이 */
+  --border-radius-lg: 32px;
+  --border-radius-md: 20px;
+  --transition-bezier: cubic-bezier(0.4, 0, 0.2, 1);
+  --shadow-hover: 0 16px 40px rgba(46, 125, 50, 0.08); /* 연두색 톤에 맞춘 부드러운 그림자 */
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, system-ui, Roboto, sans-serif;
+  background: linear-gradient(180deg, #f4fbf5 0%, #e3f5e6 100%); /* 화사하고 친근한 파스텔 연두 그라데이션 */
+  color: var(--text-primary);
+  line-height: 1.6;
+  text-align: center;
+  padding: 40px 20px;
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.container {
+  max-width: 1000px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 60px;
+}
+
+/* 헤더 영역 (프로필 + 타이틀) */
+.header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 24px;
+  width: 100%;
+}
+
+/* 300px 크기의 둥근 회색 프로필 박스 */
+.profile-box {
+  width: 300px;
+  height: 300px;
+  background: linear-gradient(135deg, #fff9e6 0%, #f7ebd0 100%); /* 따뜻하고 친근한 파스텔 웜 옐로우 그라데이션 */
+  border-radius: var(--border-radius-lg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.4s var(--transition-bezier), box-shadow 0.4s var(--transition-bezier);
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.02);
+}
+
+.profile-box:hover {
+  transform: translateY(-8px) scale(1.02);
+  box-shadow: var(--shadow-hover);
+}
+
+/* 프로필 박스 내부의 미니멀한 인물 아이콘 */
+.profile-icon {
+  width: 100px;
+  height: 100px;
+  color: #d4a373; /* 친근한 카라멜 옐로우 톤 */
+  opacity: 0.85;
+}
+
+.title {
+  font-size: 2.25rem;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  color: var(--text-primary);
+  margin-top: 8px;
+}
+
+.subtitle {
+  font-size: 1.15rem;
+  color: var(--text-secondary);
+  font-weight: 400;
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+/* 메인 콘텐츠 (과목 소개 영역) */
+.main-content {
+  width: 100%;
+}
+
+.subjects-section {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+  width: 100%;
+}
+
+.section-title {
+  font-size: 1.5rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: var(--text-primary);
+  margin-bottom: 8px;
+  position: relative;
+}
+
+/* 모바일 퍼스트 반응형 카드 그리드 */
+.cards-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 24px;
+  width: 100%;
+}
+
+/* 개별 카드별 파스텔 톤 설정 */
+.card:nth-child(1) {
+  --card-bg-pastel: #ffffff; /* 흰색 카드 배경으로 가독성 확보 */
+  --card-border-color: #dbeafe; /* 파스텔 블루 테두리 */
+  --card-icon-bg: #eef6ff;
+  --card-icon-color: #3b82f6;
+  --card-title-color: #1d4ed8;
+  --card-desc-color: #4b5563;
+}
+
+.card:nth-child(2) {
+  --card-bg-pastel: #ffffff;
+  --card-border-color: #dcfce7; /* 파스텔 그린 테두리 */
+  --card-icon-bg: #eefaf0;
+  --card-icon-color: #10b981;
+  --card-title-color: #047857;
+  --card-desc-color: #4b5563;
+}
+
+.card:nth-child(3) {
+  --card-bg-pastel: #ffffff;
+  --card-border-color: #f3e8ff; /* 파스텔 퍼플 테두리 */
+  --card-icon-bg: #fbf2fc;
+  --card-icon-color: #8b5cf6;
+  --card-title-color: #6d28d9;
+  --card-desc-color: #4b5563;
+}
+
+/* 카드 스타일 */
+.card {
+  background-color: var(--card-bg-pastel);
+  border-radius: var(--border-radius-md);
+  padding: 40px 32px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  border: 2px solid var(--card-border-color); /* 테두리를 조금 더 친근하게 강조 */
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.01);
+  transition: transform 0.4s var(--transition-bezier), border-color 0.4s var(--transition-bezier), box-shadow 0.4s var(--transition-bezier);
+}
+
+.card:hover {
+  transform: translateY(-6px);
+  border-color: var(--card-icon-color); /* 호버 시 각 카드의 대표색 테두리 활성화 */
+  box-shadow: var(--shadow-hover);
+}
+
+/* 카드 아이콘 스타일 */
+.card-icon-wrapper {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  background-color: var(--card-icon-bg);
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.02);
+  margin-bottom: 8px;
+  transition: background-color 0.4s var(--transition-bezier);
+}
+
+.card:hover .card-icon-wrapper {
+  background-color: var(--card-icon-bg);
+}
+
+.card-icon {
+  width: 28px;
+  height: 28px;
+  color: var(--card-icon-color);
+}
+
+.card-title {
+  font-size: 1.35rem;
+  font-weight: 600;
+  color: var(--card-title-color);
+}
+
+.card-desc {
+  font-size: 0.95rem;
+  color: var(--card-desc-color);
+  line-height: 1.6;
+  max-width: 280px;
+  word-break: keep-all; /* 한글 줄바꿈 최적화 */
+}
+
+/* 푸터 영역 */
+.footer {
+  margin-top: 40px;
+  color: var(--text-secondary);
+  font-size: 0.85rem;
+  opacity: 0.8;
+}
+
+/* 태블릿 및 데스크톱 모니터 반응형 미디어 쿼리 (가로 폭 768px 이상) */
+@media (min-width: 768px) {
+  body {
+    padding: 80px 40px;
+  }
+
+  .container {
+    gap: 80px;
+  }
+
+  .title {
+    font-size: 3rem;
+  }
+
+  .cards-grid {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 28px;
+  }
+
+  .card-desc {
+    max-width: 100%;
+  }
+}
